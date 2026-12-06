@@ -28,8 +28,8 @@
         </ul>
       </div>
       <div class="menu">
-        <a href="${base}/donate/donate.html">후원/참여</a>
-        <ul class="drop"><li><a href="${base}/donate/donate.html">1 후원하기</a></li><li><a href="#">2 청원하기</a></li><li><a href="#">3 참여하기</a></li></ul>
+        <a href="${base}donate/donate.html">후원/참여</a>
+        <ul class="drop"><li><a href="${base}donate/donate.html">1 후원하기</a></li><li><a href="#">2 청원하기</a></li><li><a href="#">3 참여하기</a></li></ul>
       </div>
       <div class="menu">
         <a href="${base}index.html#news">소식</a>
@@ -37,7 +37,7 @@
       </div>
       <div class="menu">
         <a href="${base}login.html">로그인</a>
-        <ul class="drop"><li><a href="${base}/signup/signup.html">회원가입</a></li><li><a href="${base}/login/login.html">로그인</a></li></ul>
+        <ul class="drop"><li><a href="${base}signup/signup.html">회원가입</a></li><li><a href="${base}login/login.html">로그인</a></li></ul>
       </div>
     </nav>
   </div>
