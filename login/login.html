@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 | HOPEARTH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Inter:wght@500;700&family=Gaegu:wght@700&display=swap">
+<style>
+/* ===== 기본 설정 ===== */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #F5F5F5; color: #000; line-height: 1.5;
+       font-family: Inter, "Gothic A1", sans-serif; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== 상단 바: 로고 가운데 ===== */
+.top { background: #5AD8CC; height: 79px; display: flex; align-items: center; justify-content: center; }
+.logo { font-family: "Figma Hand", Gaegu, cursive; font-weight: 700; font-size: 40px; color: #C6FAF6; }
+
+/* ===== 가운데 흰 카드 ===== */
+main { padding: 48px 20px; display: flex; justify-content: center; }
+.card { width: 100%; max-width: 600px; background: #fff; border: 1px solid #000;
+        padding: 56px clamp(24px, 8vw, 100px); text-align: center; }
+h1 { margin: 0 0 28px; font-size: clamp(28px, 3.2vw, 40px); color: #6D6565; }
+p { font-size: 13px; margin: 0 0 18px; }
+.link { color: #5AD8CC; text-decoration: underline; }
+
+/* ===== 입력칸 / 버튼 ===== */
+form { text-align: left; display: grid; gap: 20px; }
+label { display: block; font-size: 13px; margin-bottom: 6px; }
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%; height: 43px; padding: 0 14px; border: 1px solid #000; background: #fff; font-size: 15px; }
+.btn { height: 43px; border: 0; background: #5AD8CC; color: #fff; font-size: 15px; cursor: pointer; }
+.btn:hover { opacity: .9; }
+</style>
+</head>
+<body>
+
+<div class="top"><a class="logo" href="../index.html">HOPEARTH</a></div>
+
+<main>
+  <section class="card">
+    <h1>환영합니다!</h1>
+
+    <p><b>후원자 페이지가 2021년 9월 새롭게 변경되었습니다. 기존에 로그인 이력이 있으신 분들도 반드시 <a class="link" href="/signup/signup.html">새로운 페이지</a>에서 최초 후원자 인증을 다시 해 주세요. 최초 후원자 인증을 하셨다면 이제 로그인 하실 수 있습니다.</b></p>
+    <p><b>후원자 인증을 휴대전화로 받으셨다면 휴대전화번호를, 이메일로 받으셨다면 이메일 주소를 입력해 주세요. 로그인을 위한 인증 번호를 받으실 수 있습니다.</b></p>
+    <p style="margin-bottom:28px"><b>인증문자는 국제발신 +000 1234 123456 번호로 수신됩니다. 해외 발신 문자 스팸신고가 되어 있으시면 차단을 해제해 주세요.</b></p>
+
+    <form action="#">
+      <input type="text" placeholder="이메일 주소 / 휴대전화 번호" aria-label="이메일 주소 또는 휴대전화 번호" style="text-align:center">
+      <button class="btn" type="button">로그인 인증번호 받기</button>
+    </form>
+
+    <p style="margin-top:22px; margin-bottom:0">후원자 <b>'최초 인증'</b> 바로가기 <a class="link" href="/signup/signup.html">클릭</a>!</p>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후원자 최초 인증 | HOPEARTH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Inter:wght@500;700&family=Gaegu:wght@700&display=swap">
+<style>
+/* ===== 기본 설정 ===== */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #F5F5F5; color: #000; line-height: 1.5;
+       font-family: Inter, "Gothic A1", sans-serif; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== 상단 바: 로고 가운데 ===== */
+.top { background: #5AD8CC; height: 79px; display: flex; align-items: center; justify-content: center; }
+.logo { font-family: "Figma Hand", Gaegu, cursive; font-weight: 700; font-size: 40px; color: #C6FAF6; }
+
+/* ===== 가운데 흰 카드 ===== */
+main { padding: 48px 20px; display: flex; justify-content: center; }
+.card { width: 100%; max-width: 600px; background: #fff; border: 1px solid #000;
+        padding: 56px clamp(24px, 8vw, 100px); text-align: center; }
+h1 { margin: 0 0 28px; font-size: clamp(28px, 3.2vw, 40px); color: #6D6565; }
+p { font-size: 13px; margin: 0 0 18px; }
+.link { color: #5AD8CC; text-decoration: underline; }
+
+/* ===== 입력칸 / 버튼 ===== */
+form { text-align: left; display: grid; gap: 20px; }
+label { display: block; font-size: 13px; margin-bottom: 6px; }
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%; height: 43px; padding: 0 14px; border: 1px solid #000; background: #fff; font-size: 15px; }
+.btn { height: 43px; border: 0; background: #5AD8CC; color: #fff; font-size: 15px; cursor: pointer; }
+.btn:hover { opacity: .9; }
+
+/* ===== 이 페이지에만 쓰는 스타일 ===== */
+.note { text-align: left; }
+
+/* 휴대전화번호 / 이메일 주소 선택 버튼 (알약 모양) */
+.seg { display: grid; grid-template-columns: 1fr 1fr; }
+.seg input { position: absolute; opacity: 0; }              /* 동그라미 버튼은 숨김 */
+.seg label { margin: 0; height: 40px; display: flex; align-items: center; justify-content: center;
+             background: #fff; color: #5AD8CC; font-size: 14px; font-weight: 500;
+             outline: 1px solid #79747E; outline-offset: -1px; cursor: pointer; }
+.seg label.left  { border-radius: 100px 0 0 100px; }
+.seg label.right { border-radius: 0 100px 100px 0; }
+.seg input:checked + label { background: #14F0CC; color: #fff; }   /* 선택된 쪽 */
+
+.req { color: #F00; }                                        /* 빨간 * */
+</style>
+</head>
+<body>
+
+<script src="header.js"></script>
+<div class="top"><a class="logo" href="../index.html">HOPEARTH</a></div>
+
+<main>
+  <section class="card">
+    <h1>기존 가입자도 최초 인증이 필요해요</h1>
+
+    <p>후원 가입 시 기재하신 이름과 이메일, 혹은 휴대전화번호를 정확히 입력해 주세요.</p>
+    <p class="note">인증 방법 : 선택하신 인증수단은 로그인 인증에서도 동일하게 사용되오니, 자주 사용하시는 인증 수단을 선택 해 주세요</p>
+
+    <form action="#">
+      <!-- 인증 방법 선택 -->
+      <div class="seg">
+        <input type="radio" id="m-phone" name="method" checked>
+        <label class="left" for="m-phone">휴대전화번호</label>
+        <input type="radio" id="m-email" name="method">
+        <label class="right" for="m-email">이메일 주소</label>
+      </div>
+
+      <div>
+        <label for="name"><span class="req">*</span>이름</label>
+        <input id="name" type="text" placeholder="이름">
+      </div>
+
+      <div>
+        <label for="contact"><span class="req">*</span><span id="contact-label">휴대전화번호</span></label>
+        <input id="contact" type="tel" placeholder="0XX-XXXX-XXXX">
+      </div>
+
+      <button class="btn" type="button">후원자 인증번호 받기</button>
+    </form>
+
+    <p style="margin-top:22px; margin-bottom:0">이미 최초 후원자 인증을 하신 분들은 <a class="link" href="/login/login.html">여기</a>를 클릭하여 로그인하세요.</p>
+  </section>
+</main>
+
+<script>
+  // 선택 버튼을 누르면 입력칸의 이름과 안내 문구만 바꿔줍니다.
+  var contact = document.getElementById('contact');
+  var label = document.getElementById('contact-label');
+
+  document.getElementById('m-phone').onclick = function () {
+    label.textContent = '휴대전화번호';
+    contact.type = 'tel';
+    contact.placeholder = '0XX-XXXX-XXXX';
+    contact.value = '';
+  };
+  document.getElementById('m-email').onclick = function () {
+    label.textContent = '이메일 주소';
+    contact.type = 'email';
+    contact.placeholder = 'example@hopearth.org';
+    contact.value = '';
+  };
+</script>
+</body>
+</html>
