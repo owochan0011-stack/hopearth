@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플라스틱 | HOPEARTH 호피어스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Inter:wght@500;700&family=Roboto+Mono:wght@700&family=Gaegu:wght@700&display=swap">
+<style>
+/* ===== 공통(헤더, 색상, 기본 설정) ===== */
+/* HOPEARTH 공통 스타일 — 모든 페이지가 불러옵니다 */
+:root{--teal:#5AD8CC;--mint:#C6FAF6;--mint-bg:rgba(198,250,246,.5);--orange:#FF9E42;--ink:#1E1E1E;--pad:clamp(20px,4vw,64px);--max:1920px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Gothic A1",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--orange);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.logo{font-family:"Figma Hand",Gaegu,cursive;font-weight:700;font-size:40px;line-height:60px;color:var(--mint)}
+.c-blue{color:#3DADFF}.c-yellow{color:#FFC943}.c-gray{color:#757575}
+
+/* 헤더 + 호버 드롭다운 */
+.header{background:var(--teal);color:#fff}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:79px;flex-wrap:wrap}
+.header nav{display:flex;align-self:stretch;gap:clamp(20px,3.5vw,56px);font-size:24px;font-weight:700}
+.menu{position:relative;display:flex;align-items:center}
+.menu>a{padding:8px 4px}
+.menu>a:hover{text-decoration:underline}
+.drop{list-style:none;margin:0;padding:12px 0;position:absolute;top:100%;left:50%;transform:translate(-50%,6px);
+  min-width:150px;background:#fff;border:4px solid var(--teal);border-top-width:0;color:var(--ink);
+  font-size:20px;font-weight:500;text-align:center;white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:10}
+.drop a{display:block;padding:8px 24px}
+.drop a:hover{background:var(--mint-bg)}
+.menu:hover .drop,.menu:focus-within .drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.menu:last-child .drop{left:auto;right:0;transform:translate(0,6px)}
+.menu:last-child:hover .drop,.menu:last-child:focus-within .drop{transform:none}
+
+@media (max-width:760px){
+  .header nav{font-size:18px;gap:16px}
+  .drop{font-size:16px;min-width:120px}
+}
+
+
+
+/* ===== 이 페이지 색상 (여기만 바꾸면 돼요) ===== */
+:root{
+  --title-color:#1E1E1E;     /* 큰 제목 글자색 */
+  --panel-bg:#ABABAB;          /* 가운데 왼쪽 칸 배경 */
+  --panel-text:#5E5E5E;       /* 그 칸의 글자색 */
+  --cta-bg:#C6FAF6;            /* 맨 아래 "동참하세요" 띠 배경 */
+  --gray:#C4C4C4;--navy:#292F47;--soft:#CECEE8;
+}
+
+/* ===== 1. 맨 위 큰 사진 + 제목 ===== */
+.hero{position:relative;min-height:clamp(320px,47vw,768px);display:grid;place-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{position:relative;margin:0;text-align:center;color:var(--title-color);font-size:clamp(48px,9vw,144px);line-height:1.5;font-weight:500;}
+.hero h1 b{display:block;font-weight:700}
+
+/* ===== 2. 흰색 설명 박스 ===== */
+.intro{background:#fff;border:2px solid #757575;border-left:0;border-right:0;padding:clamp(40px,6vw,72px) var(--pad);text-align:center}
+.intro h2{margin:0 auto clamp(20px,3vw,40px);max-width:900px;font-size:clamp(26px,4vw,64px);line-height:1.5;word-break:keep-all}
+.intro p{margin:0 auto;max-width:760px;font-size:clamp(16px,2.1vw,40px);line-height:1.5;font-weight:500;word-break:keep-all}
+
+/* ===== 3. 왼쪽 글 + 오른쪽 사진 ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(260px,36vw,585px)}
+.split .panel{background:var(--panel-bg);color:var(--panel-text);display:grid;place-items:center;padding:clamp(24px,4vw,56px);text-align:center;
+  font-size:clamp(15px,1.5vw,24px);line-height:1.5;font-weight:500;word-break:keep-all}
+.split img{width:100%;height:100%;object-fit:cover}
+
+/* ===== 4. 동참하세요 띠 ===== */
+.cta{background:var(--cta-bg);padding:clamp(32px,5vw,64px) var(--pad)}
+.cta .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr .85fr;gap:clamp(16px,2.5vw,40px);align-items:center}
+.cta h2{margin:0;font-size:clamp(30px,4vw,64px);line-height:1.5;word-break:keep-all}
+.cta img{width:100%;aspect-ratio:455/427;object-fit:cover}
+.sign{background:#fff;border:4px solid #757575;padding:clamp(24px,3vw,40px);text-align:center;display:grid;gap:clamp(20px,3vw,40px);justify-items:center;align-self:stretch;align-content:center}
+.sign p{margin:0;font-size:clamp(18px,2vw,32px);line-height:1.5;font-weight:500;word-break:keep-all}
+.sign a{background:#1E1E1E;color:#fff;padding:14px 0;width:min(176px,100%);font-size:24px;font-weight:500;text-align:center}
+.sign a:hover{background:var(--teal);color:#1E1E1E}
+
+/* ===== 푸터 (메인과 동일) ===== */
+.footer{background:var(--navy);color:var(--soft);font-family:"Gothic A1",sans-serif;font-size:20px;line-height:30px;padding-block:32px 56px}
+.footer .wrap{display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:40px 8%}
+.footer .logo{grid-column:1/-1}
+.f-about{display:flex;flex-direction:column;gap:56px}
+.f-about p{margin:0}
+.f-about strong{display:block;margin-bottom:8px}
+.f-links{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start;font-weight:700;justify-self:start}
+.f-links a{text-decoration:underline}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .split img{aspect-ratio:4/3;height:auto}
+  .cta .in{grid-template-columns:1fr}
+  .cta h2 br{display:none}
+  .footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 메뉴 (페이지가 폴더 안에 있으면 "../header.js" 로 바꾸세요) -->
+<script src="../header.js"></script>
+
+<main>
+  <!-- 1. 큰 사진 + 제목 : 사진은 src 주소만 바꾸세요 -->
+  <section class="hero">
+    <img src="/assets/images/플라스틱.png" alt="">
+    <h1><b>플라스틱</b>plastics</h1>
+  </section>
+
+  <!-- 2. 설명 -->
+  <section class="intro">
+    <h2>플라스틱은 우리 생활 깊숙이 침투해 있습니다</h2>
+    <p>한때 플라스틱은 편리함의 대명사였습니다. 하지만 이제 우리는 불편한 현실과 직면하게 됐습니다. 버려진 플라스틱 낚싯줄이 거북이와 바닷새의 목을 조르고, 바다에는 거대한 플라스틱 섬이 둥둥 떠다닙니다. 물고기들은 미세플라스틱이 먹이인줄 알고 삼킵니다.</p>
+  </section>
+
+  <!-- 3. 왼쪽 글 / 오른쪽 사진 -->
+  <section class="split">
+    <div class="panel"><p>우리가 매일 쓰는 일회용품은 분해되는 데 아주 오랜 시간이 걸립니다.<br>사용을 줄이고 올바르게 분리배출한다면,<br>바다로 흘러가는 플라스틱을 크게 줄일 수 있습니다.</p></div>
+    <img src="/assets/images/플라스틱_봉투.png" alt="">
+  </section>
+
+  <!-- 4. 동참하세요 -->
+  <section class="cta">
+    <div class="in">
+      <h2>지금 변화에<br>동참하세요</h2>
+      <img src="/assets/images/플라스틱_거북이.png" alt="">
+      <div class="sign">
+        <p>일회용 플라스틱<br>생산 감축을<br>요구합니다</p>
+        <a href="../donate/donate.html">서명하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="logo">HOPEARTH</div>
+    <div class="f-about">
+      <p>호피어스는 독립적인 국제환경단체로 지구 환경보호와 평화를 위해 비폭력 직접행동의 평화적인 방식으로 캠페인을 진행하고 있습니다.</p>
+      <div>
+        <strong>팔로우하기</strong>
+        <img src="/assets/images/icons/아이콘.png" alt="소셜 미디어 링크" width="210" height="43">
+      </div>
+    </div>
+    <ul class="f-links">
+      <li><a href="#">홈페이지</a></li>
+      <li><a href="#">개인정보 처리방침</a></li>
+      <li><a href="#">저작권</a></li>
+      <li><a href="#">자주하는 질문</a></li>
+      <li><a href="#">호피어스 소개</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
