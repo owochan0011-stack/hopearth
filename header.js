@@ -17,14 +17,14 @@
     <nav aria-label="주 메뉴">
       <div class="menu">
         <a>소개</a>
-        <ul class="drop"><li><a href="${base}/about/about.html">개요</a></li><li><a href="${base}/contact/contact.html">연락처</a></li></ul>
+        <ul class="drop"><li><a href="${base}about/about.html">개요</a></li><li><a href="${base}contact/contact.html">연락처</a></li></ul>
       </div>
       <div class="menu">
         <a href="${base}index.html#campaign">캠페인</a>
         <ul class="drop">
-          <li><a class="c-blue" href="${base}/campaign/ocean.html">해양</a></li>
-          <li><a class="c-yellow" href="${base}/campaign/health.html">건강한 삶</a></li>
-          <li><a class="c-gray" href="${base}/campaign/plastic.html">플라스틱</a></li>
+          <li><a class="c-blue" href="${base}campaign/ocean.html">해양</a></li>
+          <li><a class="c-yellow" href="${base}campaign/health.html">건강한 삶</a></li>
+          <li><a class="c-gray" href="${base}campaign/plastic.html">플라스틱</a></li>
         </ul>
       </div>
       <div class="menu">
@@ -33,11 +33,11 @@
       </div>
       <div class="menu">
         <a>소식</a>
-        <ul class="drop"><li><a href="${base}/news/news.html">최근 소식</a></li></ul>
+        <ul class="drop"><li><a href="${base}news/news.html">최근 소식</a></li></ul>
       </div>
       <div class="menu">
-        <a href="${base}/login/login.html">로그인</a>
-        <ul class="drop"><li><a href="${base}/signup/signup.html">회원가입</a></li><li><a href="${base}/login/login.html">로그인</a></li></ul>
+        <a href="${base}login/login.html">로그인</a>
+        <ul class="drop"><li><a href="${base}signup/signup.html">회원가입</a></li><li><a href="${base}login/login.html">로그인</a></li></ul>
       </div>
     </nav>
   </div>
